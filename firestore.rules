@@ -1,0 +1,33 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Check if user's email is in admins collection
+    function isAdmin() {
+      return request.auth != null && 
+             exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+    }
+
+    match /admins/{email} {
+      allow read: if request.auth != null && request.auth.token.email == email;
+      allow write: if isAdmin();
+    }
+
+    match /students/{studentId} {
+      // Publicly readable for QR identification
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /teachers/{teacherId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /users/{userId} {
+      // Allow legacy read just in case
+      allow read: if isAdmin() || true;
+      allow write: if isAdmin();
+    }
+  }
+}

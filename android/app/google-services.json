@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "734745045013",
+    "project_id": "chaatra-pramaanadhaar-v1",
+    "storage_bucket": "chaatra-pramaanadhaar-v1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:734745045013:android:1dbdcf465bcad01ab3c61c",
+        "android_client_info": {
+          "package_name": "com.example.chaatra_pramaanadhaar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBc-fxv2S3yASuEJn5cKv5aItre-yvcI2U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
